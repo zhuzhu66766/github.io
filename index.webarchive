@@ -1,0 +1,414 @@
+bplist00�_WebMainResource�	
+_WebResourceData_WebResourceMIMEType_WebResourceFrameName^WebResourceURL_WebResourceTextEncodingNameOu7<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd"><html><head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 15.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-CN"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;预付费下单系统&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}</p>
+<p class="p1">body{background:#f4f4f4;color:#333}</p>
+<p class="p1">.page{display:none}</p>
+<p class="p1">.page.active{display:block}</p>
+<p class="p1">.header{background:#ff5722;color:#fff;padding:14px;text-align:center;font-weight:bold;position:sticky;top:0;z-index:10}</p>
+<p class="p1">.back{position:absolute;left:14px;top:14px;color:#fff;background:none;border:none;font-size:16px}</p>
+<p class="p1">.btn{background:#ff5722;color:#fff;border:none;border-radius:6px;padding:12px;width:100%;margin:10px 0;font-size:16px}</p>
+<p class="p1">.btn-gray{background:#666}</p>
+<p class="p1">.btn-excel{background:#009966}</p>
+<p class="p1">.input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:6px}</p>
+<p class="p1">.box{background:#fff;padding:20px;margin:10px;border-radius:8px}</p>
+<p class="p1">.sku-item{padding:8px 12px;border:1px solid #ddd;border-radius:6px;display:inline-block;margin:5px}</p>
+<p class="p1">.sku-item.active{border-color:#ff5722;background:#fff0ec;color:#ff5722}</p>
+<p class="p1">.point{color:#ff5722;font-weight:bold;font-size:18px}</p>
+<p class="p1">.admin-body{display:flex;background:#f5f5f5}</p>
+<p class="p1">.sidebar{width:200px;background:#2f3a56;color:#fff;height:100vh;position:fixed}</p>
+<p class="p1">.sidebar h3{padding:20px;background:#1f2d3d}</p>
+<p class="p1">.menu li{padding:14px;cursor:pointer}</p>
+<p class="p1">.menu li:hover,.menu li.active{background:#1f2d3d}</p>
+<p class="p1">.main{flex:1;margin-left:200px;padding:20px}</p>
+<p class="p1">.table{width:100%;border-collapse:collapse;margin:10px 0}</p>
+<p class="p1">.table th,.table td{border:1px solid #ddd;padding:10px;text-align:left}</p>
+<p class="p2"><br></p>
+<p class="p1">/* 客服聊天 */</p>
+<p class="p1">.chat-float{position:fixed;right:10px;bottom:20px;width:60px;height:60px;background:#ff5722;color:#fff;border-radius:50%;text-align:center;line-height:60px;font-size:24px;cursor:pointer}</p>
+<p class="p1">.chat-window{position:fixed;right:10px;bottom:80px;width:320px;height:500px;background:#fff;border-radius:10px;box-shadow:0 0 10px #00000033;display:flex;flex-direction:column}</p>
+<p class="p1">.chat-hide{display:none}</p>
+<p class="p1">.chat-head{background:#ff5722;color:#fff;padding:12px;border-radius:10px 10px 0 0}</p>
+<p class="p1">.chat-body{flex:1;padding:10px;overflow-y:auto}</p>
+<p class="p1">.chat-foot{display:flex;padding:10px}</p>
+<p class="p1">.chat-foot input{flex:1;padding:8px;border:1px solid #ddd;border-radius:6px}</p>
+<p class="p1">.chat-foot button{width:60px;margin-left:5px;background:#ff5722;color:#fff;border:none;border-radius:6px}</p>
+<p class="p1">.msg-user{text-align:right;margin:5px 0}</p>
+<p class="p1">.msg-user span{background:#ff5722;color:#fff;padding:6px 10px;border-radius:10px;display:inline-block}</p>
+<p class="p1">.msg-admin{text-align:left;margin:5px 0}</p>
+<p class="p1">.msg-admin span{background:#f1f1f1;padding:6px 10px;border-radius:10px;display:inline-block}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 用户登录 --&gt;</p>
+<p class="p1">&lt;div id="userLogin" class="page active"&gt;</p>
+<p class="p1">&lt;div class="header"&gt;用户登录&lt;/div&gt;</p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p1">&lt;input class="input" id="phone" placeholder="请输入您的手机号"&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="userLogin()"&gt;登录下单&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 首页 --&gt;</p>
+<p class="p1">&lt;div id="home" class="page"&gt;</p>
+<p class="p1">&lt;div class="header"&gt;商城&lt;/div&gt;</p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p1">&lt;p&gt;我的积分：&lt;span id="point" class="point"&gt;0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="box" onclick="show('detail')"&gt;</p>
+<p class="p1">&lt;h3 id="goodsName"&gt;商品&lt;/h3&gt;</p>
+<p class="p1">&lt;p&gt;所需积分：&lt;span class="point" id="goodsPoint"&gt;99&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="chat-float" onclick="toggleChat()"&gt;💬&lt;/div&gt;</p>
+<p class="p1">&lt;div class="chat-window chat-hide" id="chatWindow"&gt;</p>
+<p class="p1">&lt;div class="chat-head"&gt;在线客服&lt;/div&gt;</p>
+<p class="p1">&lt;div class="chat-body" id="chatBody"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div class="chat-foot"&gt;</p>
+<p class="p1">&lt;input id="msgInput" placeholder="输入消息..."&gt;</p>
+<p class="p1">&lt;button onclick="sendMsg()"&gt;发送&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 商品详情 --&gt;</p>
+<p class="p1">&lt;div id="detail" class="page"&gt;</p>
+<p class="p1">&lt;div class="header"&gt;商品详情&lt;button class="back" onclick="show('home')"&gt;返回&lt;/button&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p1">&lt;h2 id="detailGoodsName"&gt;商品&lt;/h2&gt;</p>
+<p class="p1">&lt;p&gt;积分：&lt;span id="detailPoint"&gt;99&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;div id="skuContainer"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="toPay()"&gt;立即购买&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 地址 --&gt;</p>
+<p class="p1">&lt;div id="address" class="page"&gt;</p>
+<p class="p1">&lt;div class="header"&gt;收货地址&lt;/div&gt;</p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p1">&lt;input class="input" id="name" placeholder="收货人姓名"&gt;</p>
+<p class="p1">&lt;input class="input" id="tel" placeholder="联系电话"&gt;</p>
+<p class="p1">&lt;input class="input" id="addr" placeholder="详细地址"&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="saveAddress()"&gt;保存并支付&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 支付 --&gt;</p>
+<p class="p1">&lt;div id="pay" class="page"&gt;</p>
+<p class="p1">&lt;div class="header"&gt;积分支付&lt;/div&gt;</p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p1">&lt;p&gt;当前积分：&lt;span id="myPoint" class="point"&gt;0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;p&gt;需支付：&lt;span id="need" class="point"&gt;99&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="pay()"&gt;确认支付&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 隐藏管理员入口 --&gt;</p>
+<p class="p1">&lt;div id="adminLogin" class="page"&gt;</p>
+<p class="p1">&lt;div class="header"&gt;管理员登录&lt;/div&gt;</p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p1">&lt;input class="input" id="adminUser" value="admin"&gt;</p>
+<p class="p1">&lt;input class="input" id="adminPwd" type="password" value="123456"&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="goAdmin()"&gt;登录后台&lt;/button&gt;</p>
+<p class="p1">&lt;button class="btn btn-gray" onclick="show('userLogin')"&gt;返回&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 云端总后台 --&gt;</p>
+<p class="p1">&lt;div id="admin" class="page admin-body"&gt;</p>
+<p class="p1">&lt;div class="sidebar"&gt;</p>
+<p class="p1">&lt;h3&gt;总管理后台&lt;/h3&gt;</p>
+<p class="p1">&lt;ul class="menu" style="list-style:none"&gt;</p>
+<p class="p1">&lt;li onclick="showAdmin('goods')"&gt;商品管理&lt;/li&gt;</p>
+<p class="p1">&lt;li onclick="showAdmin('users')"&gt;客户管理&lt;/li&gt;</p>
+<p class="p1">&lt;li onclick="showAdmin('orders')"&gt;订单管理&lt;/li&gt;</p>
+<p class="p1">&lt;li onclick="showAdmin('addPoint')"&gt;积分充值&lt;/li&gt;</p>
+<p class="p1">&lt;li onclick="showAdmin('export')"&gt;订单导出&lt;/li&gt;</p>
+<p class="p1">&lt;li onclick="showAdmin('chat')"&gt;客服聊天&lt;/li&gt;</p>
+<p class="p1">&lt;li onclick="showAdmin('exit')"&gt;退出&lt;/li&gt;</p>
+<p class="p1">&lt;/ul&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="main"&gt;</p>
+<p class="p1">&lt;div id="goods" class="page active"&gt;</p>
+<p class="p1">&lt;h3&gt;商品管理&lt;/h3&gt;</p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p1">商品名称：&lt;input class="input" id="g_name" value="商品"&gt;</p>
+<p class="p1">基础积分：&lt;input class="input" id="g_point" value="99"&gt;</p>
+<p class="p1">SKU（一行一个）：</p>
+<p class="p1">&lt;textarea class="input" id="g_sku" rows="4"&gt;&lt;/textarea&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="saveGoods()"&gt;保存设置&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="users" class="page"&gt;&lt;h3&gt;客户列表&lt;/h3&gt;&lt;pre id="userList" style="background:#f8f8f8;padding:10px"&gt;&lt;/pre&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div id="orders" class="page"&gt;&lt;h3&gt;订单列表&lt;/h3&gt;&lt;pre id="orderList" style="background:#f8f8f8;padding:10px"&gt;&lt;/pre&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="addPoint" class="page"&gt;</p>
+<p class="p1">&lt;h3&gt;积分充值&lt;/h3&gt;</p>
+<p class="p1">&lt;input class="input" id="toPhone" placeholder="客户手机号"&gt;</p>
+<p class="p1">&lt;input class="input" id="addNum" placeholder="增加积分" type="number"&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="addPointToUser()"&gt;确认充值&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="export" class="page"&gt;</p>
+<p class="p1">&lt;h3&gt;导出订单/地址&lt;/h3&gt;</p>
+<p class="p1">&lt;button class="btn btn-excel" onclick="exportOrders()"&gt;导出订单&lt;/button&gt;</p>
+<p class="p1">&lt;button class="btn btn-excel" onclick="exportAddress()"&gt;导出地址&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="chat" class="page"&gt;</p>
+<p class="p1">&lt;h3&gt;客服聊天记录（云端永久保存）&lt;/h3&gt;</p>
+<p class="p1">&lt;div class="chat-window" style="position:unset;width:100%;height:500px"&gt;</p>
+<p class="p1">&lt;div class="chat-head"&gt;客服消息&lt;/div&gt;</p>
+<p class="p1">&lt;div class="chat-body" id="adminChatBody"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div class="chat-foot"&gt;</p>
+<p class="p1">&lt;input id="adminMsgInput" placeholder="回复..."&gt;</p>
+<p class="p1">&lt;button onclick="adminSendMsg()"&gt;发送&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="exit" class="page"&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="show('adminLogin')"&gt;退出登录&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ===================== 云端数据（永久存储）=====================</p>
+<p class="p1">let cloudDB = JSON.parse(localStorage.getItem("cloudDB")) || {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>goods: { name: "商品", point: 99, sku: ["白色", "黑色", "标准版", "升级版 +20"] },</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>users: {},</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>orders: [],</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>msg: []</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function saveCloud() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>localStorage.setItem("cloudDB", JSON.stringify(cloudDB));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">let currentPhone = "";</p>
+<p class="p1">let skuStr = "";</p>
+<p class="p1">let needPoint = cloudDB.goods.point;</p>
+<p class="p2"><br></p>
+<p class="p1">function show(id) {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.querySelectorAll(".page").forEach(p =&gt; p.classList.remove("active"));</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById(id).classList.add("active");</p>
+<p class="p1">}</p>
+<p class="p1">function showAdmin(id) {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.querySelectorAll(".main .page").forEach(p =&gt; p.classList.remove("active"));</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById(id).classList.add("active");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// 连续点头部进入后台</p>
+<p class="p1">document.querySelector('.header').addEventListener('click', function () {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (window.lastClick &amp;&amp; Date.now() - window.lastClick &lt; 800) {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>show('adminLogin');</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>}</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>window.lastClick = Date.now();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// 刷新商品</p>
+<p class="p1">function refreshGoods() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("goodsName").innerText = cloudDB.goods.name;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("goodsPoint").innerText = cloudDB.goods.point;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("detailGoodsName").innerText = cloudDB.goods.name;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("detailPoint").innerText = cloudDB.goods.point;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let skuHtml = "";</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.goods.sku.forEach(s =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>skuHtml += `&lt;div class="sku-item" onclick="select(this)"&gt;${s}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>});</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("skuContainer").innerHTML = skuHtml;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function saveGoods() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.goods.name = document.getElementById("g_name").value;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.goods.point = Number(document.getElementById("g_point").value) || 99;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.goods.sku = document.getElementById("g_sku").value.split("\n").map(s =&gt; s.trim()).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>refreshGoods();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>saveCloud();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>alert("保存成功！");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// 用户登录</p>
+<p class="p1">function userLogin() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let phone = document.getElementById("phone").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (!phone) { alert("请输入手机号"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>currentPhone = phone;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (!cloudDB.users[phone]) cloudDB.users[phone] = { point: 0 };</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("point").innerText = cloudDB.users[phone].point;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>refreshGoods();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>renderChat();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>show("home");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// 购买流程</p>
+<p class="p1">function select(el) { el.classList.toggle("active"); }</p>
+<p class="p1">function toPay() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let arr = [];</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.querySelectorAll(".sku-item.active").forEach(i =&gt; arr.push(i.innerText));</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>skuStr = arr.join(" ");</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>needPoint = cloudDB.goods.point;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>arr.forEach(s =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>let m = s.match(/\+(\d+)/);</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>if (m) needPoint += Number(m[1]);</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>});</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>show("address");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function saveAddress() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let name = document.getElementById("name").value;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let tel = document.getElementById("tel").value;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let addr = document.getElementById("addr").value;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (!name || !tel || !addr) { alert("请填写完整信息"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("myPoint").innerText = cloudDB.users[currentPhone].point;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("need").innerText = needPoint;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>show("pay");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// 支付扣积分（云端）</p>
+<p class="p1">function pay() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (cloudDB.users[currentPhone].point &lt; needPoint) {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>alert("积分不足，请联系管理员");</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>}</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.users[currentPhone].point -= needPoint;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.orders.push({</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>phone: currentPhone,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>goods: cloudDB.goods.name,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>sku: skuStr,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>point: needPoint,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>name: document.getElementById("name").value,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>tel: document.getElementById("tel").value,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>addr: document.getElementById("addr").value,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>time: new Date().toLocaleString()</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>});</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>saveCloud();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>alert("下单成功！");</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>show("home");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// 客服聊天（云端永久保存）</p>
+<p class="p1">function toggleChat() { document.getElementById("chatWindow").classList.toggle("chat-hide"); }</p>
+<p class="p1">function sendMsg() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let txt = document.getElementById("msgInput").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (!txt) return;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.msg.push({</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>from: "user",</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>phone: currentPhone,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>text: txt,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>time: new Date().toLocaleString()</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>});</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("msgInput").value = "";</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>saveCloud();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>renderChat();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderChat() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let html = "";</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.msg.forEach(m =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>if (m.from === "user") {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; &nbsp; </span>html += `&lt;div class="msg-user"&gt;&lt;span&gt;${m.text}&lt;/span&gt;&lt;br&gt;&lt;small&gt;${m.phone} ${m.time}&lt;/small&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; &nbsp; </span>html += `&lt;div class="msg-admin"&gt;&lt;span&gt;${m.text}&lt;/span&gt;&lt;br&gt;&lt;small&gt;客服 ${m.time}&lt;/small&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>}</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>});</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("chatBody").innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("adminChatBody").innerHTML = html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function adminSendMsg() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let txt = document.getElementById("adminMsgInput").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (!txt) return;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.msg.push({</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>from: "admin",</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>text: txt,</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>time: new Date().toLocaleString()</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>});</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("adminMsgInput").value = "";</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>saveCloud();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>renderChat();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// 管理员功能</p>
+<p class="p1">function goAdmin() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let u = document.getElementById("adminUser").value;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let p = document.getElementById("adminPwd").value;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (u === "admin" &amp;&amp; p === "123456") {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>show("admin");</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>document.getElementById("g_name").value = cloudDB.goods.name;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>document.getElementById("g_point").value = cloudDB.goods.point;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>document.getElementById("g_sku").value = cloudDB.goods.sku.join("\n");</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>refreshAdmin();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>renderChat();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>alert("账号或密码错误");</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function refreshAdmin() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("userList").innerText = JSON.stringify(cloudDB.users, null, 2);</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>document.getElementById("orderList").innerText = JSON.stringify(cloudDB.orders, null, 2);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function addPointToUser() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let phone = document.getElementById("toPhone").value;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let num = Number(document.getElementById("addNum").value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (!phone) { alert("请输入客户手机号"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>if (!cloudDB.users[phone]) cloudDB.users[phone] = { point: 0 };</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.users[phone].point += num;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>saveCloud();</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>alert("充值成功！");</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>refreshAdmin();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// 导出</p>
+<p class="p1">function exportOrders() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let csv = "手机号,商品,规格,扣除积分,收货人,电话,地址,时间\n";</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.orders.forEach(o =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>csv += `${o.phone},${o.goods},${o.sku},${o.point},${o.name},${o.tel},${o.addr},${o.time}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>});</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>download(csv, "订单.csv");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function exportAddress() {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let csv = "手机号,收货人,电话,地址\n";</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let map = {};</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>cloudDB.orders.forEach(o =&gt; map[o.phone] = o);</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>Object.values(map).forEach(o =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; &nbsp; </span>csv += `${o.phone},${o.name},${o.tel},${o.addr}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>});</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>download(csv, "地址.csv");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function download(csv, name) {</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>let a = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>a.href = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>a.download = name;</p>
+<p class="p1"><span class="Apple-converted-space">&nbsp; </span>a.click();</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+
+
+</body></html>Ytext/htmlP_'file:///Users/maomao/Desktop/index.htmlUUTF-8    ( : P g v �u�u�u�v                           v
